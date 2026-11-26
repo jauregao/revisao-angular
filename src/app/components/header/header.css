@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  padding: 0.55rem var(--gutter);
+  background: var(--tinta);
+  border-bottom: 4px solid var(--marca-texto);
+  color: #ffffff;
+}
+
+/* Marca */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 4px;
+  background: var(--marca-texto);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 800;
+  transform: rotate(-4deg);
+}
+
+.marca-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Navegação: link ativo ganha o traço de marca-texto */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-link {
+  padding: 0.35rem 0.25rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 transparent;
+  transition: box-shadow 0.15s ease;
+}
+
+.nav-link:hover {
+  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.5);
+}
+
+.nav-link.ativo {
+  box-shadow: inset 0 -3px 0 var(--marca-texto);
+}
+
+.marca:focus-visible,
+.nav-link:focus-visible {
+  outline-color: var(--marca-texto);
+}
+
+/* Botão de ação no header: marca-texto sobre a tinta */
+.botao-novo {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--marca-texto);
+  border-radius: 4px;
+  background: var(--marca-texto);
+  color: var(--tinta);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.botao-novo:hover {
+  background: #fff2a0;
+  border-color: #fff2a0;
+}
+
+.botao-novo:active {
+  transform: translateY(2px);
+}
+
+.botao-novo:focus-visible {
+  outline-color: #ffffff;
+}

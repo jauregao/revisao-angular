@@ -1,0 +1,30 @@
+<div class="card" [class]="'prioridade-' + item().priority">
+  <div class="card-topo">
+    <span class="prioridade">Prioridade {{ item().priority | prioridade }}</span>
+    <a
+      class="detalhes-link"
+      [routerLink]="['/card', item().id]"
+      [attr.aria-label]="'Ver detalhes de ' + item().name">
+      Ver detalhes
+    </a>
+  </div>
+
+  <h2 class="card-title">{{ item().name }}</h2>
+  <p class="card-text">{{ item().description }}</p>
+
+  <p class="card-text" [class.true]="item().checked" [class.false]="!item().checked">
+    Status: {{ item().checked | status }}
+  </p>
+  <button
+    (click)="remove.emit(item().id)"
+    class="btn btn-danger"
+  >
+    Remover
+  </button>
+  <input
+    type="checkbox"
+    name="check"
+    [attr.aria-label]="'Marcar ' + item().name + ' como concluído'"
+    [checked]="item().checked"
+    (change)="toggleCheck.emit(item().id)" />
+</div>

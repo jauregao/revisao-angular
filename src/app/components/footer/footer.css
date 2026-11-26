@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.footer {
+  padding: 1.5rem var(--gutter);
+  background: var(--tinta);
+  border-top: 4px solid var(--marca-texto);
+  color: #d5dceb;
+}
+
+.footer-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-marca {
+  color: #ffffff;
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.footer-copy {
+  font-size: 0.95rem;
+}

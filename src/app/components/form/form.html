@@ -1,0 +1,37 @@
+<form novalidate (submit)="onSubmit($event)">
+
+  <div class="campo">
+    <label for="form-name">Nome</label>
+    <input id="form-name" type="text" [formField]="itemForm.name" [attr.aria-invalid]="itemForm.name().touched() && itemForm.name().invalid()" />
+    @if (itemForm.name().touched() && itemForm.name().invalid()) {
+      <p class="erro">{{ itemForm.name().errors()[0].message }}</p>
+    }
+  </div>
+
+  <div class="campo">
+    <label for="form-priority">Prioridade</label>
+    <select id="form-priority" [formField]="itemForm.priority" [attr.aria-invalid]="itemForm.priority().touched() && itemForm.priority().invalid()">
+      <option value="baixa">Baixa</option>
+      <option value="media">Média</option>
+      <option value="alta">Alta</option>
+    </select>
+    @if (itemForm.priority().touched() && itemForm.priority().invalid()) {
+      <p class="erro">{{ itemForm.priority().errors()[0].message }}</p>
+    }
+  </div>
+
+  <div class="campo campo-largo">
+    <label for="form-description">Descrição</label>
+    <textarea id="form-description" rows="3" [formField]="itemForm.description" [attr.aria-invalid]="itemForm.description().touched() && itemForm.description().invalid()"></textarea>
+    @if (itemForm.description().touched() && itemForm.description().invalid()) {
+      <p class="erro">{{ itemForm.description().errors()[0].message }}</p>
+    }
+  </div>
+
+  <div class="campo-check">
+    <input id="form-checked" type="checkbox" [formField]="itemForm.checked" />
+    <label for="form-checked">Já concluído</label>
+  </div>
+
+  <button type="submit">Adicionar</button>
+</form>

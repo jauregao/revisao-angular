@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Ficha: contorno de tinta, sombra dura e faixa de prioridade no topo */
+.card {
+  --cor-prioridade: var(--prio-media);
+  height: 100%;
+  display: grid;
+  align-content: start;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: calc(0.4rem + var(--folga) * 0.04) 0.9rem;
+  padding: 0 1rem calc(0.9rem + var(--folga) * 0.04);
+  background: var(--ficha);
+  border: var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: var(--sombra-alta);
+  transform: translate(-2px, -2px);
+}
+
+.prioridade-alta { --cor-prioridade: var(--prio-alta); }
+.prioridade-media { --cor-prioridade: var(--prio-media); }
+.prioridade-baixa { --cor-prioridade: var(--prio-baixa); }
+
+/* Faixa de marca-texto: sangra até as bordas da ficha */
+.card-topo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 0 -1rem 0.2rem;
+  padding: calc(0.3rem + var(--folga) * 0.02) 1rem;
+  background: var(--cor-prioridade);
+  border-bottom: var(--linha);
+}
+
+.prioridade {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.detalhes-link {
+  color: var(--tinta);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detalhes-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.card-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card-text {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+/* Status: marcador + texto (não depende só de cor) */
+.false,
+.true {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.false::before,
+.true::before {
+  content: '';
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: var(--linha);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.true::before {
+  background: var(--acao);
+}
+
+/* Item concluído: título riscado */
+.card:has(.true) .card-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--tinta-suave);
+}
+
+/* Checkbox (esquerda) e botão (direita) na última linha */
+input[type='checkbox'] {
+  grid-column: 1;
+  grid-row: 6;
+  justify-self: start;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+  accent-color: var(--acao);
+  cursor: pointer;
+}
+
+.btn {
+  grid-column: 2;
+  grid-row: 6;
+  padding: 0.4rem 1rem;
+  border: var(--linha);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-danger:hover {
+  background: var(--prio-alta);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}

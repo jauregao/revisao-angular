@@ -1,0 +1,127 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  align-items: start;
+  gap: 1rem 1.5rem;
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--ficha);
+  border: var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  color: var(--tinta);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.campo-largo,
+.campo-check {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  form { grid-template-columns: minmax(0, 1fr); }
+}
+
+label {
+  font-weight: 700;
+}
+
+input:not([type='checkbox']),
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: var(--linha);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--tinta);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Checkbox ao lado do rótulo */
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.campo-check input {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  accent-color: var(--acao);
+  cursor: pointer;
+}
+
+/* Campo inválido (Signal Forms marca o campo com aria-invalid) */
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--erro);
+  background: var(--erro-fundo);
+}
+
+/* Mensagem de erro (só a primeira) */
+.erro {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--erro);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.erro::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 3px;
+  background: var(--erro);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* Botão: afunda quando clicado */
+button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  padding: 0.65rem 1.5rem;
+  border: var(--linha);
+  border-radius: 4px;
+  background: var(--acao);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+button:hover {
+  background: var(--acao-escura);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}

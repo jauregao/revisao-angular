@@ -1,0 +1,18 @@
+<header class="header">
+  <a routerLink="/" class="marca">
+    <span class="logo" aria-hidden="true">D</span>
+    <span class="marca-nome">Demo</span>
+  </a>
+
+  <nav aria-label="Principal">
+    <a
+      routerLink="/"
+      class="nav-link"
+      routerLinkActive="ativo"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Início
+    </a>
+    <a routerLink="/novo" class="botao-novo">Novo item</a>
+  </nav>
+</header>

@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "name": "Configurar ambiente",
+      "description": "Instalar Node, Angular CLI e preparar o projeto.",
+      "priority": "alta",
+      "checked": true
+    },
+    {
+      "id": 2,
+      "name": "Criar componentes",
+      "description": "Header, footer e card reutilizável com inputs e outputs.",
+      "priority": "media",
+      "checked": true
+    },
+    {
+      "id": 3,
+      "name": "Estilizar a interface",
+      "description": "Revisar cores, espaçamentos e responsividade.",
+      "priority": "baixa",
+      "checked": true
+    },
+    {
+      "id": 4,
+      "name": "Testes de acessibilidade",
+      "description": "Rodar o AXE e validar contraste e foco.",
+      "priority": "alta",
+      "checked": true
+    },
+    {
+      "id": 5,
+      "name": "Documentar o projeto",
+      "description": "Escrever o README com instruções de uso.",
+      "priority": "baixa",
+      "checked": true
+    },
+    {
+      "id": 6,
+      "name": "Publicar a aplicação",
+      "description": "Gerar o build e fazer o deploy em produção.",
+      "priority": "media",
+      "checked": true
+    },
+    {
+      "id": 7,
+      "name": "Revisar código",
+      "description": "Code review e ajustes finais antes da entrega.",
+      "priority": "media",
+      "checked": true
+    }
+  ]
+}
