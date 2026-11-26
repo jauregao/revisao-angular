@@ -8,5 +8,4 @@ export interface ICard {
   checked: boolean;
 }
 
-// Item ainda não salvo: o id é gerado pelo servidor.
 export type NovoCard = Omit<ICard, 'id'>;
