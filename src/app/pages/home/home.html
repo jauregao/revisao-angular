@@ -11,16 +11,7 @@
     </div>
   </header>
 
-  @if (erro(); as mensagem) {
-    <div class="erro" role="alert">
-      <span>{{ mensagem }}</span>
-      <button type="button" (click)="recarregar()">Tentar novamente</button>
-    </div>
-  }
-
-  @if (carregando()) {
-    <p class="vazio" role="status">Carregando itens...</p>
-  } @else if (data().length === 0 && !erro()) {
+  @if (data().length === 0) {
     <p class="vazio" role="status">Nenhum item ainda. Use o botão "Novo item" no topo para adicionar o primeiro.</p>
   }
 

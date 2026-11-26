@@ -93,7 +93,7 @@ app-card {
   opacity: 0.9;
 }
 
-/* Estado vazio e carregando: ocupam a linha inteira */
+/* Estado vazio: ocupa a linha inteira */
 .vazio {
   grid-column: 1 / -1;
   margin: 0;
@@ -103,36 +103,4 @@ app-card {
   background: rgba(255, 255, 255, 0.7);
   color: var(--tinta-suave);
   text-align: center;
-}
-
-/* Mensagem de erro da API */
-.erro {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border: 2px solid var(--erro);
-  border-radius: var(--raio);
-  background: var(--erro-fundo);
-  color: #7a1712;
-  font-weight: 700;
-}
-
-.erro button {
-  padding: 0.45rem 1rem;
-  border: 2px solid var(--erro);
-  border-radius: 4px;
-  background: #ffffff;
-  color: #7a1712;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.erro button:hover {
-  background: var(--erro);
-  color: #ffffff;
 }

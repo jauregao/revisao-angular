@@ -14,17 +14,11 @@ export class Home {
   private cardService = inject(CardService);
 
   data = this.cardService.cards;
-  carregando = this.cardService.carregando;
-  erro = this.cardService.erro;
 
   //estado derivado
   itensConcluidos = computed(
     () => this.data().filter(item => item.checked).length
   );
-
-  recarregar() {
-    this.cardService.carregar();
-  }
 
   removeItem(id: number) {
     this.cardService.remove(id);
