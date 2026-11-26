@@ -82,12 +82,15 @@ progress::-moz-progress-bar {
   background: var(--acao);
 }
 
-/* Classe aplicada pela diretiva `destacar` (hover ou foco dentro do card) */
+/* Efeito do destaque: a diretiva `destacar` liga a classe .destaque no card em hover ou foco.
+   Enquanto um card está em destaque, os outros ficam levemente esmaecidos. */
 app-card {
   border-radius: var(--raio);
-  outline: 3px solid transparent;
-  outline-offset: 5px;
-  transition: outline-color 0.15s ease;
+  transition: opacity 0.2s ease;
+}
+
+.lista:has(.destaque) app-card:not(.destaque) {
+  opacity: 0.9;
 }
 
 /* Estado vazio e carregando: ocupam a linha inteira */

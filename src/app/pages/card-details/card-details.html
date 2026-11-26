@@ -1,7 +1,7 @@
 <article class="detalhes">
   <a routerLink="/" class="voltar">← Voltar para a lista</a>
 
-  @if (card(); as c) {
+  @if (card$() | async; as c) {
     <div class="painel" [class]="'prioridade-' + c.priority">
       <h1>{{ c.name }}</h1>
       <p class="descricao">{{ c.description }}</p>
@@ -21,14 +21,9 @@
         </div>
       </dl>
     </div>
-  } @else if (carregando()) {
+  } @else {
     <div class="painel" role="status">
       <h1>Carregando...</h1>
-    </div>
-  } @else {
-    <div class="painel">
-      <h1>Card não encontrado</h1>
-      <p class="descricao">Não existe nenhum card com o id {{ id() }}.</p>
     </div>
   }
 </article>

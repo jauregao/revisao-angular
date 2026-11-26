@@ -41,6 +41,11 @@ export class CardService {
     });
   }
 
+  // GET /cards/:id (devolve o Observable: quem assina é o async pipe do template)
+  buscar(id: string) {
+    return this.http.get<ICard>(`${this.url}/${id}`);
+  }
+
   // POST /cards (o servidor gera o id)
   add(item: NovoCard) {
     this.http.post<ICard>(this.url, item).subscribe({

@@ -3,7 +3,7 @@
     {
       "id": 1,
       "name": "Configurar ambiente",
-      "description": "Instalar Node, Angular CLI e preparar o projeto.",
+      "description": "Instalar Node.js, Angular CLI e dependências do projeto.",
       "priority": "alta",
       "checked": true
     },
@@ -19,35 +19,42 @@
       "name": "Estilizar a interface",
       "description": "Revisar cores, espaçamentos e responsividade.",
       "priority": "baixa",
-      "checked": true
+      "checked": false
     },
     {
       "id": 4,
       "name": "Testes de acessibilidade",
       "description": "Rodar o AXE e validar contraste e foco.",
       "priority": "alta",
-      "checked": true
+      "checked": false
     },
     {
       "id": 5,
       "name": "Documentar o projeto",
       "description": "Escrever o README com instruções de uso.",
       "priority": "baixa",
-      "checked": true
+      "checked": false
     },
     {
       "id": 6,
       "name": "Publicar a aplicação",
       "description": "Gerar o build e fazer o deploy em produção.",
       "priority": "media",
-      "checked": true
+      "checked": false
     },
     {
       "id": 7,
       "name": "Revisar código",
       "description": "Code review e ajustes finais antes da entrega.",
       "priority": "media",
-      "checked": true
+      "checked": false
+    },
+    {
+      "id": 8,
+      "name": "Apresentar o projeto",
+      "description": "Mostrar o resultado e coletar feedback.",
+      "priority": "baixa",
+      "checked": false
     }
   ]
 }
