@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject, signal } from '@angular/core';
 import type { ICard, NovoCard } from '../types/card.types';
 
-// Serviço singleton: o Angular cria UMA instância e entrega
+// Serviço: o Angular entrega
 // para qualquer classe que pedir com inject(CardService).
 // Ele fala com a API (json-server: `npm run api`).
 @Service()

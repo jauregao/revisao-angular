@@ -5,7 +5,7 @@
       "name": "Configurar ambiente",
       "description": "Instalar Node.js, Angular CLI e dependências do projeto.",
       "priority": "alta",
-      "checked": true
+      "checked": false
     },
     {
       "id": 2,
@@ -55,6 +55,13 @@
       "description": "Mostrar o resultado e coletar feedback.",
       "priority": "baixa",
       "checked": false
+    },
+    {
+      "name": "aaa",
+      "description": "a",
+      "priority": "alta",
+      "checked": false,
+      "id": 9
     }
   ]
 }
